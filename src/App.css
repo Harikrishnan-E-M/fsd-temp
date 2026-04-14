@@ -1,38 +1,126 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --text: #16324f;
+  --muted: #587188;
+  --line: #dbe6f0;
+  --brand: #0b6e99;
+  --brand-hover: #095a7d;
+  --danger: #d43d30;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, #e2f2ff, var(--bg));
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.inventory-page {
+  width: min(1100px, 92vw);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.inventory-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(26, 78, 109, 0.08);
+  padding: 1.25rem;
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.inventory-form {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+}
+
+.inventory-form label {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
-.App-link {
-  color: #61dafb;
+.inventory-form input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.95rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.form-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.58rem 0.9rem;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--brand-hover);
+}
+
+button.secondary {
+  background: #5f7890;
+}
+
+button.danger {
+  background: var(--danger);
+  margin-left: 0.45rem;
+}
+
+.error {
+  margin-top: 0.85rem;
+  color: #b73529;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.65rem;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .inventory-page {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
   }
 }
